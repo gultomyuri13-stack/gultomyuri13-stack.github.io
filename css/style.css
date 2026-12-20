@@ -158,6 +158,133 @@ h4 {
 	border-radius: 24px;
 }
 
+.profile {
+	display: grid;
+	grid-template-columns: 220px 1fr;
+	gap: 40px;
+	padding: 40px;
+	background: #fff;
+	border: 1px solid #e8e2da;
+	border-radius: 16px;
+}
+
+.profile-side {
+	text-align: center;
+}
+
+.profile-img {
+	width: 200px;
+	margin: 0 auto 16px;
+	border-radius: 50%;
+}
+
+.profile-name {
+	font-size: 20px;
+	font-weight: bold;
+	letter-spacing: 0.1em;
+}
+
+.profile-kana {
+	font-size: 12px;
+	color: #6f6862;
+}
+
+.profile-area {
+	display: inline-block;
+	margin-top: 12px;
+	padding: 2px 16px;
+	font-size: 13px;
+	color: #b0566a;
+	background: #f8ecee;
+	border-radius: 20px;
+}
+
+.profile-lead {
+	font-size: 20px;
+	font-weight: bold;
+	line-height: 1.6;
+	color: #b0566a;
+}
+
+.profile-body p + p {
+	margin-top: 16px;
+}
+
+.profile-info {
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px dashed #d8cfc4;
+}
+
+.profile-info h3 {
+	font-size: 15px;
+}
+
+.profile-info ul {
+	list-style: disc;
+	padding-left: 1.4em;
+}
+
+@media (max-width: 700px) {
+	.profile {
+		grid-template-columns: 1fr;
+		gap: 24px;
+		padding: 24px 20px;
+	}
+
+	.profile-lead {
+		text-align: center;
+		font-size: 18px;
+	}
+}
+
+.banner-note {
+	margin-bottom: 16px;
+}
+
+.banner-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 16px;
+}
+
+.banner-list li {
+	overflow: hidden;
+	background: #fff;
+	border: 1px solid #e8e2da;
+	border-radius: 8px;
+}
+
+/* 縦横比の違うバナーも切り抜かずに表示する */
+.banner-list img,
+.banner-placeholder {
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	object-fit: contain;
+	background: #f0ebe4;
+}
+
+.banner-placeholder {
+	display: grid;
+	place-items: center;
+	color: #6f6862;
+}
+
+.banner-body {
+	padding: 16px 20px;
+}
+
+.banner-body dl {
+	display: block;
+	margin-top: 8px;
+	font-size: 14px;
+}
+
+.banner-body dt {
+	margin-top: 12px;
+	color: #b0566a;
+}
+
 .todo {
 	background: #fff2a8;
 }
