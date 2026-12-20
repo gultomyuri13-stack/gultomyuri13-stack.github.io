@@ -24,11 +24,11 @@ body {
 	color: #5A4A42;
 }
 
-a:not(.item-pic ):not(.go-top):hover {
+a:not(.item-pic ):not(.go-top):not(.main-visual a):hover {
   opacity: 0.5;
 }
 
-/* 画像について */
+/* 画像について 商品一覧とランキング共通*/
 
 .item-pic {
   display: block;
@@ -63,12 +63,13 @@ position: sticky;
 }
 
 /* ▼ ヘッダー内 検索バー */
-.header-search-item {
+/* ※ .header-logo li より強くするため、セレクターに .header-logo をつけている */
+.header-logo .header-search-item {
     display: flex;
     align-items: center;
-    border-right: none !important; /* 絶対隣の仕切り線を消す */
-    padding-right: 0 !important;
-    margin-right: 0 !important;
+    border-right: none; /* 隣の仕切り線を消す */
+    padding-right: 0;
+    margin-right: 0;
 }
 
 .header-search-form {
@@ -181,7 +182,7 @@ position: sticky;
 	display: none;
 }
 
-/* ハンバーガーボタン（PC・タブレットでは見せない。スマホ用は下のメディアクエリ） */
+/* ハンバーガーボタン（PC・タブレットでは見せない。） */
 .hamburger {
 	display: none;
 }
@@ -212,6 +213,12 @@ position: sticky;
 	border-radius: 4px;
 	padding: 10px 0;
 	z-index: 100;
+}
+
+/* ドロップダウン内の項目には、右の仕切り線をつけない
+   （.header-logo li の線が、中の li にも付いてしまうため） */
+.header-logo .accordion-content li {
+	border-right: none;
 }
 
 /* ドロップダウン内のデザイン */
@@ -294,7 +301,7 @@ position: sticky;
 .boy-girl{
 	display: flex;
 	justify-content: center;
-	gap: 110px;
+	gap: 100px;
 	margin-bottom: 20px;
 	background-color: #FFF9F2;
 }
@@ -310,6 +317,10 @@ position: sticky;
 	display: inline-block;
 }
 
+.boy-girl-item img {
+	width: 180px; /* アイコンの大きさ */
+}
+
 /* 吹き出しのデザイン */
 .pop-box {
 	display: none; /* 最初は隠す */
@@ -317,19 +328,20 @@ position: sticky;
 	top: 50%;
 	left: 105%; /* 星の右側 */
 	transform: translateY(-50%);
-	width: 200px;
+	width: 140px;
 	background-color: #ffffff;
 	border-radius: 16px;
-	padding: 15px;
+	padding: 12px;
 	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
 	z-index: 50;
 }
 
 /* 吹き出し内のタイトル */
 .pop-title {
-	font-family: Fredoka, Zen Maru Gothic, sans-serif !important;
+	font-family: Fredoka, Zen Maru Gothic, sans-serif;
+	font-size: 13px;
 	text-align: center;
-	margin-bottom: 10px;
+	margin-bottom: 6px;
 	font-weight: bold;
 	letter-spacing: 0.05em; /* ★タイトルの文字間を少し広げる */
 }
@@ -337,13 +349,13 @@ position: sticky;
 /* 吹き出し内のサイズリスト */
 .pop-box ul li a {
 	display: block;
-	padding: 6px 10px;
-	font-size: 13px;
+	padding: 6px 4px;
+	font-size: 12px;
 	color: #5A4A42;
 	text-align: center;
 	border-radius: 8px;
 	margin-bottom: 4px;
-	letter-spacing: 0.3em; /* ★サイズの数字やアルファベットの間隔を広げる */
+	letter-spacing: 0.05em;
 	transition: background-color 0.2s ease;
 }
 
@@ -361,9 +373,19 @@ position: sticky;
 }
 
 /* --- Boy調整 --- */
+/* Boyの吹き出しは左側に出す（Girlのアイコンに重ならず、左のはしにも切れない） */
 .boy-pop {
-	margin-left: -15px; /* ★ここをいじると、星の右側をキープしたまま「もう少し左」にずらせます */
+	left: auto;
+	right: 100%;
+	margin-right: 10px;
 	border: 2px solid #A4D4F3;
+}
+
+.boy-pop::before {
+	left: auto;
+	right: -8px;
+	border-width: 8px 0 8px 8px;
+	border-color: transparent transparent transparent #ffffff;
 }
 .boy-pop .pop-title {
 	color: #5B92E5;
@@ -415,7 +437,7 @@ position: sticky;
     left: 50%;
     transform: translateX(-50%) translateY(6px);
     background-color: #5A4A42;
-    color: #ffffff; /* 文字の色（これがないと背景と同じ茶色で見えない） */
+    color: #ffffff; /* 文字の色 */
     font-size: 12px;
     font-family: "Zen Maru Gothic", sans-serif;
     padding: 4px 10px;
@@ -444,7 +466,7 @@ position: sticky;
     pointer-events: none;
 }
 
-/* ホバー時のメッセージをふわっと表示 */
+/* ホバー時のメッセージふわっと表示 */
 .go-top:hover::before,
 .go-top:hover::after {
     opacity: 1;
@@ -534,7 +556,7 @@ h2{
 	grid-template-rows: 1fr 1fr;
 	gap: 15px;
 	margin: 30px auto 0;   /* 左右の余白を自動にして中央に置く */
-	max-width: 1150px;     /* PCで画面いっぱいに広がらないように幅を制限する */
+	max-width: 1150px;     /* PCで画面いっぱいに広がらないように幅を制限 */
 	padding: 0 20px;       /* タブレットで画面のはしにくっつかないように */
 }
 
@@ -565,12 +587,13 @@ h2{
 	margin-top: 2px;
 }
 
+/* ＞＞商品一覧へ */
 .product-link{
 	font-size: 15px;
 	text-align: right;
   max-width: 1150px;     /* 商品一覧と同じ最大幅にする */
   margin: 10px auto 0;   /* 上に少し余白をあけ、左右中央に配置する */
-  padding: 0 20px;       /* どの画面でも商品一覧の端と綺麗に揃うように左右に余白を入れる */
+  padding: 0 20px;       /* どの画面でも商品一覧の端と綺麗に揃うように左右に余白 */
 }
 
 /* ▼ Ranking  */
@@ -611,15 +634,15 @@ h2{
 
 .ranking-num {
     position: absolute; 
-    top: 0;             
-    left: 0;            
+    top: 0;
+    left: 0;
     background-color: #c49a45; 
-    color: #fff;        
+    color: #fff;
     font-family: Fredoka, sans-serif;
     font-size: 16px;
     font-weight: bold;
     padding: 4px 10px;  
-    z-index: 2;         
+    z-index: 2;
     border-top-left-radius: 8px; /* 画像の角丸に合わせる */
 }
 
@@ -643,7 +666,7 @@ footer{
 .footer-nav
 {
 	display: grid;
-	grid-template-columns: repeat(2,1fr); /* 2２列に */
+	grid-template-columns: repeat(2,1fr); /* ２列に */
 	gap: 20px 40px;
 	font-size: 14px;
 }
@@ -713,7 +736,7 @@ footer{
 /* 定休日のピンク丸 */
 .calendar-table td.closed {
 	background-color: #F8C8DC;
-	color: #ffffff !important;
+	color: #ffffff;
 	border-radius: 50%;
 	font-weight: bold;
 }
@@ -737,49 +760,6 @@ footer{
 small{
 	display: block;
 	text-align: center;
-}
-
-/*===========　中くらいの画面　1200px以下　===========*/
-/* 男女ナビの吹き出しが画面の外に切れないように、アイコンと吹き出しを小さくする */
-@media screen and (max-width: 1200px) {
-	.boy-girl {
-		gap: 60px;
-	}
-
-	.boy-girl-item img {
-		width: 180px;
-	}
-
-	.pop-box {
-		width: 140px;
-		padding: 12px;
-	}
-
-	.pop-title {
-		font-size: 13px;
-		margin-bottom: 6px;
-	}
-
-	.pop-box ul li a {
-		font-size: 12px;
-		letter-spacing: 0.05em;
-		padding: 6px 4px;
-	}
-
-	/* Boyの吹き出しは左側に出す(Girlのアイコンに重ならず、左のはしにも切れない) */
-	.boy-pop {
-		left: auto;
-		right: 100%;
-		margin-left: 0;
-		margin-right: 10px;
-	}
-
-	.boy-pop::before {
-		left: auto;
-		right: -8px;
-		border-width: 8px 0 8px 8px;
-		border-color: transparent transparent transparent #ffffff;
-	}
 }
 
 /*===========　タブレット用　960px以下　===========*/
@@ -825,11 +805,6 @@ small{
 	/* メインビジュアル */
 	.main-visual {
 		margin-bottom: 30px;
-	}
-
-	/* 男の子・女の子ナビ */
-	.boy-girl {
-		gap: 60px;
 	}
 
 	/* 服の種類別カテゴリー：4つずつ2段に */
@@ -887,7 +862,7 @@ small{
 		max-width: 100px;
 	}
 
-	/* ロゴの右の仕切り線は消す */
+	/* ロゴの右の仕切り線消す */
 	.header-logo > li:first-child {
 		border-right: none;
 	}
@@ -901,7 +876,7 @@ small{
 	.hamburger {
 		display: block;
 		position: absolute;
-		top: 0; /* 真ん中の線が、横のアイコンの高さ（約19px）にそろう位置 */
+		top: 0; /* 真ん中の線が、横のアイコンの高さにそろう位置 */
 		right: 10px;
 		width: 40px;
 		height: 40px;
@@ -1016,7 +991,7 @@ small{
 	}
 
 	.boy-girl-item img {
-		width: 120px;
+		width: 200px;
 	}
 
 	/* スマホは吹き出しを真下に出す（BoyもGirlも同じ） */
@@ -1071,7 +1046,7 @@ small{
 		padding: 10px 0;
 	}
 
-	/* 画像は高さをそろえて小さめに（蝶だけ横に広い形でもバランスがとれる） */
+	/* 画像は高さをそろえて小さめになる */
 	.pickup-list img {
 		height: 100px;
 		width: auto;
