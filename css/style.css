@@ -285,6 +285,50 @@ h4 {
 	color: #b0566a;
 }
 
+.banner-zoom {
+	display: block;
+	cursor: zoom-in;
+}
+
+.lightbox {
+	margin: auto;
+	padding: 0;
+	max-width: 95vw;
+	max-height: 95vh;
+	overflow: visible;
+	border: none;
+	background: transparent;
+	cursor: zoom-out;
+}
+
+.lightbox::backdrop {
+	background: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox img {
+	max-width: 95vw;
+	max-height: 88vh;
+	width: auto;
+}
+
+.lightbox-close {
+	display: block;
+	margin: 0 0 8px auto;
+	width: 40px;
+	height: 40px;
+	font-size: 24px;
+	line-height: 1;
+	border: none;
+	border-radius: 50%;
+	background: #fff;
+	cursor: pointer;
+}
+
+/* 拡大表示中は後ろのページをスクロールさせない */
+html:has(.lightbox[open]) {
+	overflow: hidden;
+}
+
 .todo {
 	background: #fff2a8;
 }
