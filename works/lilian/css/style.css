@@ -1,0 +1,1152 @@
+@charset "utf-8";
+
+/*===========　レスポンシブ用基礎CSS　===========*/
+
+/*ボックスモデルをborder-boxに変更*/
+* {
+	box-sizing: border-box;
+}
+
+/*フルードイメージ*/
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/*回転時の文字調整封印*/
+html{
+  -webkit-text-size-adjust: 100%;
+}
+
+/*===========　スマホ用　通常時　===========*/
+body {
+	font-family: "メイリオ", Meiryo,"ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif;
+	color: #5A4A42;
+}
+
+a:not(.item-pic ):not(.go-top):hover {
+  opacity: 0.5;
+}
+
+/* 画像について */
+
+.item-pic {
+  display: block;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 4px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); 
+}
+
+.item-pic img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.6s ease; 
+}
+
+.item-pic:hover img {
+  transform: scale(1.1);    /* 画像だけが拡大 */
+}
+
+
+/* ▼ヘッダー */
+
+header{
+	/* border: solid 2px salmon; */
+	background-color: white;
+	padding: 20px;
+position: sticky;
+  top: 0;      /* 画面上端にきたら固定 */
+  z-index: 10;
+	opacity: 0.8;
+}
+
+/* ▼ ヘッダー内 検索バー */
+.header-search-item {
+    display: flex;
+    align-items: center;
+    border-right: none !important; /* 絶対隣の仕切り線を消す */
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+}
+
+.header-search-form {
+    display: flex;/* 中身を一列 */
+    align-items: center;
+    background-color: #FFF9F2;
+    border: 1.5px solid #F8C8DC;
+    border-radius: 20px;
+    padding: 3px 6px 3px 12px;
+    transition: border-color 0.2s ease;
+}
+
+/* 入力しようとすると色が濃くなる */
+.header-search-form:focus-within {
+    border-color: #E8879A;
+}
+
+.header-search-input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    font-family: Fredoka, "Zen Maru Gothic", sans-serif;
+    color: #5A4A42;
+    width: 150px; /* 文字を入れるところの長さ */
+}
+
+/* 何をおさがしですか */
+.header-search-input::placeholder {
+    color: #A09590;
+    font-size: 12px;
+}
+
+/* 虫眼鏡検索ボタン */
+.header-search-submit {
+    background: #E8879A; 
+    border: none;
+    color: #ffffff;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+}
+
+.header-search-submit:hover {
+    background-color: #d16f83;
+    transform: scale(1.05); /* 大きく浮かび上がる */
+}
+
+.header-logo{
+	display: flex;
+	align-items: center;
+	/* ロゴやメニューの文字上下中央に揃える */
+}
+.header-logo li{
+	border-right: 1px solid #5A4A42;
+	padding-right: 15px;
+	margin-right: 20px;
+}
+
+
+.header-icon{
+	display: flex;
+	align-items: center;
+	/* 右側のアイコンも上下中央に揃える */
+	gap:20px;
+}
+.header-icon li{
+	font-size: 20px;
+	/* border: 2px solid blueviolet; */
+	margin-right: 20px;
+}
+
+.header-icon li a {
+	display: flex;
+	flex-direction: column; /* アイコンと文字を縦に並べる */
+	align-items: center;    /* 左右の中心 */
+	color: #5A4A42;
+	font-size: 18px;
+	transition: opacity 0.2s ease;/* ふわっと */
+}
+
+/* アイコンの下にあるテキスト */
+.header-icon li a span {
+    font-size: 11px;
+    font-family: "Zen Maru Gothic", sans-serif;
+    margin-top: 4px;        /* アイコンと文字の余白 */
+    letter-spacing: 0.05em;
+}
+
+/* ホバー時 */
+.header-icon li a:hover {
+    opacity: 0.6;
+}
+
+.header-inner{
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	 /*上下中央に揃える  */
+}
+
+.accordion-content{
+	display: none;
+}
+
+/* ハンバーガーボタン（PC・タブレットでは見せない。スマホ用は下のメディアクエリ） */
+.hamburger {
+	display: none;
+}
+
+
+/* ▼ヘッダーの動き */
+/* ▼商品カテゴリ用のドロップダウン */
+.header-logo .dropdown-item {
+	position: relative; /* メニューの位置の基準 */
+}
+
+/* 商品カテゴリの矢印 */
+.header-logo .accordion-btn {
+	display: flex;
+	align-items: center;
+	gap: 6px; /* 文字と下矢印の間隔 */
+}
+
+/* ドロップダウンの中身（初期状態は非表示） */
+.header-logo .accordion-content {
+	display: none;
+	position: absolute;
+	top: 100%;
+	left: 0;
+	background-color: #ffffff;
+	min-width: 180px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+	border-radius: 4px;
+	padding: 10px 0;
+	z-index: 100;
+}
+
+/* ドロップダウン内のデザイン */
+.header-logo .accordion-content li a {
+	display: block;
+	padding: 8px 15px;
+	color: #5A4A42;
+	font-size: 14px;
+	border-right: none;
+	margin-right: 0;
+}
+
+.header-logo .accordion-content li a:hover {
+	background-color: #FFF9F2;
+	opacity: 1;
+}
+
+
+/* ▼ メインビジュアルのサイズ調整 */
+.main-visual {
+	width: 100%;
+    max-width: 100%;
+    margin: 0 auto 40px;/* 左右中央、上下に余白 */
+    padding: 0 ;/* もし画面いっぱいが嫌になったらいれる */
+}
+
+
+
+/* ▼ カルーセルの矢印と下のドット */
+.main-visual {
+    position: relative; /* 矢印の位置の基準にする */
+}
+
+/* 左右の矢印 */
+.main-visual .slick-prev,
+.main-visual .slick-next {
+    width: 44px;
+    height: 44px;
+    z-index: 10;
+    top: 50%;/* 真ん中 */
+    transform: translateY(-50%);
+}
+
+.main-visual .slick-prev::before,
+.main-visual .slick-next::before {
+    font-size: 36px;/* 矢印サイズ */
+    color: #5A4A42;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.main-visual .slick-prev:hover::before,
+.main-visual .slick-next:hover::before {
+    opacity: 1;
+}
+
+/* 左矢印の位置 */
+.main-visual .slick-prev {
+    left: 10px;
+}
+
+/* 右矢印の位置 */
+.main-visual .slick-next {
+    right: 10px;
+}
+
+/* 下のドットの位置と色の調整 */
+.main-visual .slick-dots {
+    bottom: -30px;
+}
+
+.main-visual .slick-dots li button::before {
+    font-size: 12px;
+    color: #E8879A;
+}
+
+
+/* ▼ナビ */
+/* 男女別サーチ */
+.boy-girl{
+	display: flex;
+	justify-content: center;
+	gap: 110px;
+	margin-bottom: 20px;
+	background-color: #FFF9F2;
+}
+
+/* 男女別サーチの動き */
+/* 吹き出し全体の土台 */
+.boy-girl {
+	position: relative;
+}
+
+.boy-girl-item {
+	position: relative;
+	display: inline-block;
+}
+
+/* 吹き出しのデザイン */
+.pop-box {
+	display: none; /* 最初は隠す */
+	position: absolute;
+	top: 50%;
+	left: 105%; /* 星の右側 */
+	transform: translateY(-50%);
+	width: 200px;
+	background-color: #ffffff;
+	border-radius: 16px;
+	padding: 15px;
+	box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+	z-index: 50;
+}
+
+/* 吹き出し内のタイトル */
+.pop-title {
+	font-family: Fredoka, Zen Maru Gothic, sans-serif !important;
+	text-align: center;
+	margin-bottom: 10px;
+	font-weight: bold;
+	letter-spacing: 0.05em; /* ★タイトルの文字間を少し広げる */
+}
+
+/* 吹き出し内のサイズリスト */
+.pop-box ul li a {
+	display: block;
+	padding: 6px 10px;
+	font-size: 13px;
+	color: #5A4A42;
+	text-align: center;
+	border-radius: 8px;
+	margin-bottom: 4px;
+	letter-spacing: 0.3em; /* ★サイズの数字やアルファベットの間隔を広げる */
+	transition: background-color 0.2s ease;
+}
+
+
+/* 吹き出しの共通の矢印（ツノ） */
+.pop-box::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: -8px; /* 吹き出しの左側にツノを出す */
+	transform: translateY(-50%);
+	border-width: 8px 8px 8px 0;
+	border-style: solid;
+	border-color: transparent #ffffff transparent transparent;
+}
+
+/* --- Boy調整 --- */
+.boy-pop {
+	margin-left: -15px; /* ★ここをいじると、星の右側をキープしたまま「もう少し左」にずらせます */
+	border: 2px solid #A4D4F3;
+}
+.boy-pop .pop-title {
+	color: #5B92E5;
+}
+.boy-pop ul li a:hover {
+	background-color: #EBF5FC;
+	color: #5B92E5;
+}
+
+/* --- Girl調整 --- */
+.girl-pop {
+	border: 2px solid #F8C8DC;
+}
+.girl-pop .pop-title {
+	color: #E8879A;
+}
+.girl-pop ul li a:hover {
+	background-color: #FDF2F5;
+	color: #E8879A;
+}
+
+/* ▼蝶アイコン（go top） */
+
+.go-top {
+    position: fixed;
+    bottom: 30px;  /* 画面の下から30pxの位置 */
+    right: 30px;   /* 画面の右から30pxの位置 */
+    z-index: 999;  /* ほかの要素に隠れないように一番手前にする */
+		opacity: 1;
+	}
+
+.sarch-butterfly {
+    width: 80px;/* アイコンの大きさ*/
+    height: auto;
+    cursor: pointer;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+/* ホバーしたときに少しふわっと上に動く */
+.sarch-butterfly:hover {
+    transform: translateY(-6px);
+}
+
+/* ▼ ホバーしたときに出る「Topへ」のツールチップ */
+.go-top::before {
+    content: "Topへ";
+    position: absolute;
+    bottom: 115%;  /* 蝶の真上 */
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    background-color: #5A4A42;
+    color: #ffffff; /* 文字の色（これがないと背景と同じ茶色で見えない） */
+    font-size: 12px;
+    font-family: "Zen Maru Gothic", sans-serif;
+    padding: 4px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;/* 非表示状態 */
+    transition: all 0.3s ease;
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 吹き出しの下の小さい三角（topへ） */
+.go-top::after {
+    content: "";
+    position: absolute;
+    bottom: 103%;
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+    border-width: 5px 5px 0 5px;
+    border-style: solid;
+    border-color: #5A4A42 transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;/* 非表示状態 */
+    transition: all 0.3s ease;
+    pointer-events: none;
+}
+
+/* ホバー時のメッセージをふわっと表示 */
+.go-top:hover::before,
+.go-top:hover::after {
+    opacity: 1;
+    visibility: visible;/* 表示状態 */
+    transform: translateX(-50%) translateY(0);
+}
+
+
+
+
+/* ▼セクション */
+
+h2{
+	font-family: Fredoka, Zen Maru Gothic,sans-serif;
+	font-weight: bold;
+	color: #E8879A;
+	font-size: 40px;
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+
+
+/* ▼服の種類別カテゴリー */
+.category{
+	margin-bottom: 50px;
+}
+
+.category-list{
+	display: flex;
+	justify-content: space-around;
+}
+
+.category-list li a{
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+
+.category-title {
+  font-size: 14px;
+  text-align: center;
+}
+
+.category-images {
+  background-color:#FBEAEA; 
+  clip-path: circle(46% at 50% 50%); /* 正円画像 */
+  width: 150px;                   /* 正円のサイズ */
+  height: 150px;                  /* widthと同じ値にしないと正円にならない */
+  object-fit: contain;            /* 服の形が崩れないようにする設定 */
+  margin-bottom: 8px;
+}
+
+
+/* ▼ pickup紹介*/
+.category-pickup{
+	/* background-color: #FFF9F2; */
+	margin-bottom: 40px;
+	
+}
+
+.pickup-list{
+	display: flex;
+	align-items: center; /* 高さの違う画像を縦の中央にそろえる */
+	background-color: #FFF9F2;
+}
+
+
+/* 4つを同じ幅の枠にして、画像をそれぞれ中央に */
+.pickup-list li {
+	width: 25%;
+	text-align: center;
+}
+
+.pickup-list img {
+	max-width: 100%;
+	vertical-align: bottom;
+	height: 140px;   /* 4つとも高さをそろえて小さくする(元は約200px、変更調整する) */
+	width: auto;     /* 横幅は画像の比率のまま */
+}
+
+
+/* ▼商品一覧 */
+.item-list{
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr 1fr;
+	grid-template-rows: 1fr 1fr;
+	gap: 15px;
+	margin: 30px auto 0;   /* 左右の余白を自動にして中央に置く */
+	max-width: 1150px;     /* PCで画面いっぱいに広がらないように幅を制限する */
+	padding: 0 20px;       /* タブレットで画面のはしにくっつかないように */
+}
+
+/* 画像と、下の商品名・値段の間に余白 */
+.item-list .item-pic {
+	margin-bottom: 10px;
+}
+
+/* 8枚の画像は縦横の比率がばらばらだからすべて同じ形にそろえる */
+.item-list .item-pic img {
+	aspect-ratio: 3 / 4;
+	object-fit: cover;
+}
+
+/* 商品名と金額の文字(商品一覧とランキング同じデザイン)。金額は商品名より小さい */
+.item-list li p:first-of-type,
+.ranking-list li p:first-of-type {
+	font-size: 13px;
+	line-height: 1.5;
+	letter-spacing: 0.1em;
+}
+
+.item-list li p:last-of-type,
+.ranking-list li p:last-of-type {
+	font-size: 11px;
+	line-height: 1.5;
+	letter-spacing: 0.08em;
+	margin-top: 2px;
+}
+
+.product-link{
+	font-size: 15px;
+	text-align: right;
+  max-width: 1150px;     /* 商品一覧と同じ最大幅にする */
+  margin: 10px auto 0;   /* 上に少し余白をあけ、左右中央に配置する */
+  padding: 0 20px;       /* どの画面でも商品一覧の端と綺麗に揃うように左右に余白を入れる */
+}
+
+/* ▼ Ranking  */
+.ranking{
+	background-color: #ffffff;
+	padding-top: 40px ;
+	padding-bottom: 60px;
+}
+
+.ranking h2{
+	margin-bottom: 20px;
+}
+.ranking-list{
+	display: flex;
+	justify-content: space-around;
+	max-width: 1150px;     /* 商品一覧と同じ幅にそろえる */
+	margin: 0 auto;
+	padding: 0 20px;
+}
+
+.ranking-list li{
+	width: 18%;
+}
+
+.ranking-thumb {
+    position: relative; 
+    margin-bottom: 20px; /* 画像と下のテキスト（商品名）の間隔 */
+}
+
+
+.ranking-thumb img {
+    width: 100%;       /* 親要素（liの中）の幅いっぱいに合わせる */
+    aspect-ratio: 992 / 1058; /* 全画像を2・3位と同じ縦横比に統一 */
+    object-fit: cover;        /* 比率が違う画像は中央を基準にトリミング */
+    display: block;
+    border-radius: 8px;
+}
+
+.ranking-num {
+    position: absolute; 
+    top: 0;             
+    left: 0;            
+    background-color: #c49a45; 
+    color: #fff;        
+    font-family: Fredoka, sans-serif;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 4px 10px;  
+    z-index: 2;         
+    border-top-left-radius: 8px; /* 画像の角丸に合わせる */
+}
+
+/* ▼フッター */
+footer{
+	background-color: #F3E7DC;
+	padding: 40px 20px 20px;
+}
+
+.footer-container{
+	display: flex;
+	justify-content: space-between;
+	align-items: center; /* 左メニューと右カレンダーを縦の中央にそろえる */
+	max-width: 900px;    /* 幅をせまくして、真ん中の空きを減らす */
+  margin: 0 auto 30px;
+	
+}
+
+/* ▼左側ナビ */
+
+.footer-nav
+{
+	display: grid;
+	grid-template-columns: repeat(2,1fr); /* 2２列に */
+	gap: 20px 40px;
+	font-size: 14px;
+}
+
+
+.footer-nav li a {
+	display: block;
+	color: #5A4A42;
+	transition: opacity 0.2s ease;
+
+} 
+
+/* ▼--- 右側（カレンダー＋SNS） --- */
+
+
+.footer-right-group {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 15px;
+}
+
+/* カレンダーのデザイン */
+.footer-calendar {
+	background-color: #ffffff;
+	border: 2px solid #F8C8DC;
+	border-radius: 16px;
+	padding: 12px 16px;
+	width: 260px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.calendar-title {
+	font-size: 13px;
+	font-weight: bold;
+	color: #5A4A42;
+	text-align: center;
+	margin-bottom: 8px;
+	font-family: "Zen Maru Gothic", sans-serif;
+}
+
+.calendar-table {
+	width: 100%;
+	text-align: center;
+	border-collapse: collapse;
+	font-family: "Zen Maru Gothic", sans-serif;
+}
+
+.calendar-table th,
+.calendar-table td {
+	font-size: 11px;
+	color: #5A4A42;
+	padding: 4px 0;
+	width: 14.28%;
+}
+
+.calendar-table th.sun,
+.calendar-table td.sun {
+	color: #E8879A; /* 日曜日：ピンク */
+}
+
+.calendar-table th.sat,
+.calendar-table td.sat {
+	color: #5B92E5; /* 土曜日：ブルー */
+}
+
+/* 定休日のピンク丸 */
+.calendar-table td.closed {
+	background-color: #F8C8DC;
+	color: #ffffff !important;
+	border-radius: 50%;
+	font-weight: bold;
+}
+
+.footer-sns{
+	display: flex;
+	gap: 15px;
+	font-size: 22px;
+}
+
+.footer-sns a {
+	color: #5A4A42;
+	transition: opacity 0.2s ease;
+}
+
+/* .footer-sns a:hover {
+	opacity: 0.6;
+} */
+
+
+small{
+	display: block;
+	text-align: center;
+}
+
+/*===========　中くらいの画面　1200px以下　===========*/
+/* 男女ナビの吹き出しが画面の外に切れないように、アイコンと吹き出しを小さくする */
+@media screen and (max-width: 1200px) {
+	.boy-girl {
+		gap: 60px;
+	}
+
+	.boy-girl-item img {
+		width: 180px;
+	}
+
+	.pop-box {
+		width: 140px;
+		padding: 12px;
+	}
+
+	.pop-title {
+		font-size: 13px;
+		margin-bottom: 6px;
+	}
+
+	.pop-box ul li a {
+		font-size: 12px;
+		letter-spacing: 0.05em;
+		padding: 6px 4px;
+	}
+
+	/* Boyの吹き出しは左側に出す(Girlのアイコンに重ならず、左のはしにも切れない) */
+	.boy-pop {
+		left: auto;
+		right: 100%;
+		margin-left: 0;
+		margin-right: 10px;
+	}
+
+	.boy-pop::before {
+		left: auto;
+		right: -8px;
+		border-width: 8px 0 8px 8px;
+		border-color: transparent transparent transparent #ffffff;
+	}
+}
+
+/*===========　タブレット用　960px以下　===========*/
+@media screen and (max-width: 960px) {
+
+	/* ヘッダー：入りきらないメニューは折り返す */
+	header {
+		padding: 15px;
+	}
+
+	.header-inner {
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.header-logo {
+		flex-wrap: wrap;
+		row-gap: 10px;
+	}
+
+	.header-logo li {
+		padding-right: 10px;
+		margin-right: 12px;
+	}
+
+	.header-logo h1 img {
+		max-width: 120px;
+	}
+
+	.header-search-input {
+		width: 110px;
+	}
+
+	.header-icon li {
+		margin-right: 0;
+	}
+
+	/* 見出し */
+	h2 {
+		font-size: 32px;
+	}
+
+	/* メインビジュアル */
+	.main-visual {
+		margin-bottom: 30px;
+	}
+
+	/* 男の子・女の子ナビ */
+	.boy-girl {
+		gap: 60px;
+	}
+
+	/* 服の種類別カテゴリー：4つずつ2段に */
+	.category-list {
+		flex-wrap: wrap;
+		row-gap: 20px;
+	}
+
+	.category-list li {
+		width: 25%;
+	}
+
+	.category-images {
+		width: 120px;
+		height: 120px;
+	}
+
+	/* 商品一覧：2段にならぶ4列のまま、すき間をせまく */
+	.item-list {
+		gap: 10px;
+	}
+
+	/* ランキング */
+	.ranking-list li {
+		width: 18%;
+	}
+
+	/* フッター */
+	.footer-container {
+		max-width: 700px;
+	}
+}
+
+
+/*===========　スマホ用　768px以下　===========*/
+@media screen and (max-width: 768px) {
+
+	/* ヘッダー：ロゴだけ見せて、メニューはハンバーガーボタンで開く */
+	header {
+		position: relative; /* アイコンとボタンの位置の基準にする */
+		padding: 10px;
+		min-height: 64px;
+	}
+
+	.header-inner {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.header-logo {
+		justify-content: flex-start;
+	}
+
+	.header-logo h1 img {
+		max-width: 100px;
+	}
+
+	/* ロゴの右の仕切り線は消す */
+	.header-logo > li:first-child {
+		border-right: none;
+	}
+
+	/* ロゴ以外のメニュー（商品カテゴリ・Lilianとは・検索）は最初は隠す */
+	.header-logo > li:not(:first-child) {
+		display: none;
+	}
+
+	/* ハンバーガーボタン：ヘッダーの右上に置く */
+	.hamburger {
+		display: block;
+		position: absolute;
+		top: 0; /* 真ん中の線が、横のアイコンの高さ（約19px）にそろう位置 */
+		right: 10px;
+		width: 40px;
+		height: 40px;
+		background: none;
+		border: none;
+		cursor: pointer;
+		z-index: 20;
+	}
+
+	.hamburger span {
+		position: absolute;
+		left: 8px;
+		width: 24px;
+		height: 3px;
+		background-color: #5A4A42;
+		border-radius: 2px;
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+
+	.hamburger span:nth-child(1) { top: 11px; }
+	.hamburger span:nth-child(2) { top: 18px; }
+	.hamburger span:nth-child(3) { top: 25px; }
+
+	/* 開いたとき：3本線を「×」にする */
+	.is-open .hamburger span:nth-child(1) {
+		transform: translateY(7px) rotate(45deg);
+	}
+
+	.is-open .hamburger span:nth-child(2) {
+		opacity: 0;
+	}
+
+	.is-open .hamburger span:nth-child(3) {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	/* アカウント・カートのアイコンはボタンの左どなりに */
+	.header-icon {
+		position: absolute;
+		top: 10px;
+		right: 60px;
+		gap: 0;
+	}
+
+	/* 開いたとき：メニューを縦にならべて表示 */
+	.is-open .header-logo > li:not(:first-child) {
+		display: block;
+		width: 100%;
+		margin: 0;
+		padding: 14px 0;
+		border-right: none;
+		border-top: 1px solid #F3E7DC;
+	}
+
+	/* 検索バーは1行まるごと使う */
+	.is-open .header-logo > li.header-search-item {
+		display: flex;
+	}
+
+	.header-search-form {
+		width: 100%;
+	}
+
+	.header-search-input {
+		flex: 1;
+		width: auto;
+		min-width: 0;
+	}
+
+	/* 商品カテゴリの中身は、下にそのまま伸ばして表示 */
+	.header-logo .accordion-content {
+		position: static;
+		box-shadow: none;
+		padding: 5px 0 0 15px;
+	}
+
+	.header-logo .accordion-content li {
+		border-right: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	/* 見出し */
+	h2 {
+		font-size: 28px;
+	}
+
+	/* メインビジュアルの矢印を小さく */
+	.main-visual .slick-prev,
+	.main-visual .slick-next {
+		width: 30px;
+		height: 30px;
+	}
+
+	.main-visual .slick-prev::before,
+	.main-visual .slick-next::before {
+		font-size: 24px;
+	}
+
+	.main-visual .slick-prev {
+		left: 5px;
+	}
+
+	.main-visual .slick-next {
+		right: 5px;
+	}
+
+	/* 男の子・女の子ナビ：吹き出しは真下に出す */
+	.boy-girl {
+		gap: 30px;
+		padding: 10px 0;
+	}
+
+	.boy-girl-item img {
+		width: 120px;
+	}
+
+	/* スマホは吹き出しを真下に出す（BoyもGirlも同じ） */
+	.pop-box,
+	.boy-pop {
+		top: 100%;
+		left: 50%;
+		right: auto;
+		transform: translateX(-50%);
+		margin: 10px 0 0;
+		width: 200px;
+		padding: 15px;
+	}
+
+	.pop-box ul li a {
+		font-size: 13px;
+		letter-spacing: 0.1em; /* 文字間をせまくして1行におさめる */
+		padding: 6px 10px;
+	}
+
+	.pop-box::before,
+	.boy-pop::before {
+		top: -8px;
+		left: 50%;
+		right: auto;
+		transform: translateX(-50%);
+		border-width: 0 8px 8px 8px;
+		border-color: transparent transparent #ffffff transparent;
+	}
+
+	/* 服の種類別カテゴリー */
+	.category {
+		margin-bottom: 30px;
+	}
+
+	.category-images {
+		width: 80px;
+		height: 80px;
+	}
+
+	.category-title {
+		font-size: 12px;
+	}
+
+	/* pickup：2つずつ2段に */
+	.pickup-list {
+		flex-wrap: wrap;
+	}
+
+	.pickup-list li {
+		width: 50%;
+		padding: 10px 0;
+	}
+
+	/* 画像は高さをそろえて小さめに（蝶だけ横に広い形でもバランスがとれる） */
+	.pickup-list img {
+		height: 100px;
+		width: auto;
+	}
+
+	/* 商品一覧：2列 */
+	.item-list {
+		grid-template-columns: 1fr 1fr;
+		grid-template-rows: auto;
+		padding: 0 10px;
+	}
+
+	/* スマホランキング（カルーセル） */
+	.ranking-list {
+		display: block; /* PC用のflexをやめる（slickが並べる） */
+		padding: 0;     /* PC・タブレット用の左右の余白もやめる */
+	}
+
+	.ranking-list li {
+		font-size: 13px;
+	}
+
+	.ranking-list .slick-slide {
+		padding: 30px 10px 20px; /* 拡大したときに切れないよう上下に余白 */
+		transform: scale(0.85);
+		opacity: 0.6;
+		transition: transform 0.3s ease, opacity 0.3s ease;
+	}
+
+	.ranking-list .slick-center {
+		transform: scale(1.05);
+		opacity: 1;
+		z-index: 2;
+		background-color: #ffffff;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+	}
+
+	.ranking-num {
+		font-size: 13px;
+		padding: 3px 8px;
+	}
+
+	/* ページトップの蝶 */
+	.go-top {
+		bottom: 15px;
+		right: 15px;
+	}
+
+	.sarch-butterfly {
+		width: 56px;
+	}
+
+	/* フッター：縦にならべる */
+	.footer-container {
+		flex-direction: column;
+		gap: 30px;
+	}
+
+	.footer-nav {
+		gap: 15px 25px;
+		font-size: 12px;       /* メニューの文字 14px → 12px */
+	}
+
+	/* 営業日カレンダーの文字(SNSのアイコンは変えない) */
+	.calendar-title {
+		font-size: 12px;
+	}
+
+	.calendar-table th,
+	.calendar-table td {
+		font-size: 10px;
+	}
+
+	/* コピーライト */
+	footer small {
+		font-size: 11px;
+	}
+}

@@ -1,0 +1,168 @@
+@charset "utf-8";
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	scroll-behavior: smooth;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic Medium", "Meiryo", sans-serif;
+	line-height: 1.8;
+	color: #33302e;
+	background: #faf8f5;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+ul {
+	list-style: none;
+}
+
+a {
+	color: inherit;
+}
+
+.site-header {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 8px 24px;
+	padding: 16px 24px;
+	background: #fff;
+	border-bottom: 1px solid #e8e2da;
+}
+
+.site-name {
+	font-weight: bold;
+	text-decoration: none;
+}
+
+.site-header nav {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	font-size: 14px;
+}
+
+.site-header nav a {
+	text-decoration: none;
+}
+
+section {
+	max-width: 960px;
+	margin: 0 auto;
+	padding: 56px 24px;
+}
+
+.hero {
+	text-align: center;
+	padding-top: 80px;
+}
+
+.hero-label {
+	letter-spacing: 0.3em;
+	font-size: 13px;
+	color: #b0566a;
+}
+
+h1 {
+	font-size: clamp(22px, 5vw, 34px);
+	line-height: 1.6;
+	margin: 12px 0;
+	word-break: auto-phrase; /* 日本語を文節の区切りで改行する */
+	text-wrap: balance;
+}
+
+h2 {
+	font-size: 24px;
+	margin-bottom: 24px;
+	padding-bottom: 8px;
+	border-bottom: 2px solid #b0566a;
+}
+
+dl {
+	display: grid;
+	grid-template-columns: 7em 1fr;
+	gap: 6px 16px;
+	margin-top: 16px;
+}
+
+dt {
+	font-weight: bold;
+}
+
+.skills {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+.skills li,
+.work {
+	background: #fff;
+	border: 1px solid #e8e2da;
+	border-radius: 8px;
+}
+
+.skills li {
+	padding: 20px;
+}
+
+.work {
+	overflow: hidden;
+}
+
+.work-thumb {
+	display: block;
+}
+
+.work-thumb img {
+	width: 100%;
+}
+
+.work-body {
+	padding: 24px;
+}
+
+.note {
+	font-size: 13px;
+	color: #6f6862;
+}
+
+h4 {
+	margin-top: 24px;
+}
+
+.points {
+	list-style: disc;
+	padding-left: 1.4em;
+}
+
+.button {
+	display: inline-block;
+	margin-top: 24px;
+	padding: 10px 32px;
+	background: #b0566a;
+	color: #fff;
+	text-decoration: none;
+	border-radius: 24px;
+}
+
+.todo {
+	background: #fff2a8;
+}
+
+footer {
+	text-align: center;
+	padding: 32px 24px;
+}
